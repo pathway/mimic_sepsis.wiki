@@ -1,5 +1,6 @@
 https://mit-lcp.github.io/mimic-schema-spy/tables/caregivers.html
 
+```
 drop materialized view  if exists cg_fk_overview;
 create materialized view cg_fk_overview as 
 select row_id,subject_id,icustay_id,charttime,'chartevents' as table, cgid, hadm_id from mimiciii.chartevents
@@ -16,3 +17,4 @@ select row_id,subject_id,icustay_id,charttime,'outputevents' as table, cgid, had
 union
 select row_id,subject_id,icustay_id,NULL as charttime,'procedureevents_mv' as table, cgid, hadm_id from mimiciii.procedureevents_mv
 ;
+```
