@@ -1,3 +1,4 @@
+```
 select r,subject_id  from (
 select mimiciii.icustays.*, "r:reward" as r  from sepsis_final_data_withtimes
 left join mimiciii.icustays on sepsis_final_data_withtimes."m:icustayid"::integer = icustays.icustay_id
@@ -23,3 +24,5 @@ left join mimiciii.admissions on  mimiciii.admissions.hadm_id=mimiciii.icustays.
 where  "r:reward"<>0
 ;
 
+
+```
